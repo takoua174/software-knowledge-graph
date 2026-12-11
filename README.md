@@ -57,3 +57,15 @@ Run from the repository root:
 `data/valid_example.ttl` and `data/invalid_examples.ttl` demonstrate valid and
 invalid graph instances. Validation loads the regular sample graph plus shapes
 and reports SHACL violations for the invalid example.
+
+### Graph statistics
+
+![Graph statistics](docs/screenshots/stats.png)
+
+### SPARQL query results
+
+![Cross-entity SPARQL query](docs/screenshots/cross_entity_query.png)
+
+### SHACL validation
+
+![SHACL validation report](docs/screenshots/shacl_validation.png)
