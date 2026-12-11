@@ -1,0 +1,9 @@
+PREFIX ex: <http://example.org/software-knowledge-graph/>
+SELECT ?project ?name ?technologyName
+WHERE {
+  ?project a ex:Project ;
+           ex:name ?name ;
+           ex:uses ?technology .
+  ?technology ex:name ?technologyName .
+}
+ORDER BY ?name ?technologyName

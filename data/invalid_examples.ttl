@@ -1,0 +1,11 @@
+@prefix ex: <http://example.org/software-knowledge-graph/> .
+
+ex:InvalidDeveloper a ex:Developer ;
+    ex:name "" ;
+    ex:email "not-an-email" .
+
+ex:InvalidProject a ex:Project ;
+    ex:name "No Technology Project" .
+
+ex:InvalidFramework a ex:Framework ;
+    ex:name "Broken Framework" .

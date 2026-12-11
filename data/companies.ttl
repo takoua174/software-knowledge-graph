@@ -1,0 +1,7 @@
+@prefix ex: <http://example.org/software-knowledge-graph/> .
+
+ex:INSATLab a ex:Company ;
+    ex:name "INSAT Research Lab" .
+
+ex:NovaTech a ex:Company ;
+    ex:name "NovaTech Tunisia" .

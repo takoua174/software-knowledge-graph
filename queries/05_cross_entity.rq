@@ -1,0 +1,16 @@
+PREFIX ex: <http://example.org/software-knowledge-graph/>
+SELECT ?developerName ?projectName ?frameworkName ?languageName ?companyName
+WHERE {
+  ?developer a ex:Developer ;
+             ex:name ?developerName ;
+             ex:worksFor ?company ;
+             ex:developed ?project .
+  ?project ex:name ?projectName ;
+           ex:uses ?framework .
+  ?framework a ex:Framework ;
+             ex:name ?frameworkName ;
+             ex:frameworkUses ?language .
+  ?language ex:name ?languageName .
+  ?company ex:name ?companyName .
+}
+ORDER BY ?developerName ?projectName

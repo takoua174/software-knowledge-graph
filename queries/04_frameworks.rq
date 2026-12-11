@@ -1,0 +1,9 @@
+PREFIX ex: <http://example.org/software-knowledge-graph/>
+SELECT ?frameworkName ?languageName
+WHERE {
+  ?framework a ex:Framework ;
+             ex:name ?frameworkName ;
+             ex:frameworkUses ?language .
+  ?language ex:name ?languageName .
+}
+ORDER BY ?frameworkName

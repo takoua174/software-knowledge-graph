@@ -1,0 +1,9 @@
+PREFIX ex: <http://example.org/software-knowledge-graph/>
+SELECT ?developerName ?skillName
+WHERE {
+  ?developer a ex:Developer ;
+             ex:name ?developerName ;
+             ex:knows ?skill .
+  ?skill ex:name ?skillName .
+}
+ORDER BY ?developerName ?skillName

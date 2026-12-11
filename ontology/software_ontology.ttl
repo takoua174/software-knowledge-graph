@@ -1,0 +1,88 @@
+@prefix ex: <http://example.org/software-knowledge-graph/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:SoftwareKnowledgeGraphOntology a owl:Ontology ;
+    rdfs:label "Software Knowledge Graph Ontology"@en ;
+    rdfs:comment "A small OWL ontology for developers, projects, technologies, companies and skills."@en .
+
+ex:Person a owl:Class ;
+    rdfs:label "Person"@en .
+
+ex:Developer a owl:Class ;
+    rdfs:subClassOf ex:Person ;
+    rdfs:label "Developer"@en .
+
+ex:Company a owl:Class ;
+    rdfs:label "Company"@en .
+
+ex:Project a owl:Class ;
+    rdfs:label "Project"@en .
+
+ex:Technology a owl:Class ;
+    rdfs:label "Technology"@en .
+
+ex:ProgrammingLanguage a owl:Class ;
+    rdfs:subClassOf ex:Technology ;
+    rdfs:label "Programming Language"@en .
+
+ex:Framework a owl:Class ;
+    rdfs:subClassOf ex:Technology ;
+    rdfs:label "Framework"@en .
+
+ex:Skill a owl:Class ;
+    rdfs:label "Skill"@en .
+
+ex:SkillCategory a owl:Class ;
+    rdfs:subClassOf ex:Skill ;
+    rdfs:label "Skill Category"@en .
+
+ex:name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+ex:email a owl:DatatypeProperty ;
+    rdfs:domain ex:Developer ;
+    rdfs:range xsd:string .
+
+ex:knows a owl:ObjectProperty ;
+    rdfs:label "knows"@en ;
+    rdfs:domain ex:Developer ;
+    rdfs:range ex:Technology .
+
+ex:developed a owl:ObjectProperty ;
+    rdfs:label "developed"@en ;
+    rdfs:domain ex:Developer ;
+    rdfs:range ex:Project .
+
+ex:worksFor a owl:ObjectProperty ;
+    rdfs:label "works for"@en ;
+    rdfs:domain ex:Developer ;
+    rdfs:range ex:Company ;
+    owl:inverseOf ex:employs .
+
+ex:employs a owl:ObjectProperty ;
+    rdfs:domain ex:Company ;
+    rdfs:range ex:Developer .
+
+ex:uses a owl:ObjectProperty ;
+    rdfs:label "uses"@en ;
+    rdfs:domain ex:Project ;
+    rdfs:range ex:Technology .
+
+ex:frameworkUses a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:uses ;
+    rdfs:domain ex:Framework ;
+    rdfs:range ex:ProgrammingLanguage .
+
+ex:belongsTo a owl:ObjectProperty ;
+    rdfs:label "belongs to"@en ;
+    rdfs:domain ex:Technology ;
+    rdfs:range ex:Skill .
+
+ex:startedIn a owl:DatatypeProperty ;
+    rdfs:domain ex:Developer ;
+    rdfs:range xsd:gYear .

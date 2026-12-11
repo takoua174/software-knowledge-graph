@@ -1,0 +1,31 @@
+@prefix ex: <http://example.org/software-knowledge-graph/> .
+
+ex:Python a ex:ProgrammingLanguage ;
+    ex:name "Python" ;
+    ex:belongsTo ex:Python, ex:Backend .
+
+ex:JavaScript a ex:ProgrammingLanguage ;
+    ex:name "JavaScript" ;
+    ex:belongsTo ex:JavaScript, ex:Frontend .
+
+ex:SQL a ex:ProgrammingLanguage ;
+    ex:name "SQL" ;
+    ex:belongsTo ex:SQL, ex:Databases .
+
+ex:MongoDB a ex:Technology ;
+    ex:name "MongoDB" ;
+    ex:belongsTo ex:MongoDB, ex:Databases .
+
+ex:GraphQL a ex:Technology ;
+    ex:name "GraphQL" ;
+    ex:belongsTo ex:GraphQL, ex:APIDesign .
+
+ex:FastAPI a ex:Framework ;
+    ex:name "FastAPI" ;
+    ex:belongsTo ex:Python, ex:Backend ;
+    ex:frameworkUses ex:Python .
+
+ex:React a ex:Framework ;
+    ex:name "React" ;
+    ex:belongsTo ex:JavaScript, ex:Frontend ;
+    ex:frameworkUses ex:JavaScript .

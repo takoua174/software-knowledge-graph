@@ -1,0 +1,1 @@
+"""Software Knowledge Graph package."""

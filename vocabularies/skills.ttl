@@ -1,0 +1,64 @@
+@prefix ex: <http://example.org/software-knowledge-graph/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:SkillsScheme a skos:ConceptScheme ;
+    rdfs:label "Software Development Skills"@en ;
+    skos:prefLabel "Software Development Skills"@en .
+
+ex:Backend a ex:SkillCategory, skos:Concept ;
+    skos:inScheme ex:SkillsScheme ;
+    skos:prefLabel "Backend Development"@en ;
+    skos:narrower ex:APIDesign, ex:Databases, ex:Python .
+
+ex:Frontend a ex:SkillCategory, skos:Concept ;
+    skos:inScheme ex:SkillsScheme ;
+    skos:prefLabel "Frontend Development"@en ;
+    skos:narrower ex:JavaScript, ex:React .
+
+ex:APIDesign a skos:Concept ;
+    skos:inScheme ex:SkillsScheme ;
+    skos:prefLabel "API Design"@en ;
+    skos:broader ex:Backend ;
+    skos:narrower ex:REST, ex:GraphQL .
+
+ex:Databases a skos:Concept ;
+    skos:inScheme ex:SkillsScheme ;
+    skos:prefLabel "Databases"@en ;
+    skos:broader ex:Backend ;
+    skos:narrower ex:SQL, ex:MongoDB .
+
+ex:Python a skos:Concept ;
+    skos:inScheme ex:SkillsScheme ;
+    skos:prefLabel "Python"@en ;
+    skos:broader ex:Backend .
+
+ex:JavaScript a skos:Concept ;
+    skos:inScheme ex:SkillsScheme ;
+    skos:prefLabel "JavaScript"@en ;
+    skos:broader ex:Frontend .
+
+ex:React a skos:Concept ;
+    skos:inScheme ex:SkillsScheme ;
+    skos:prefLabel "React"@en ;
+    skos:broader ex:Frontend .
+
+ex:REST a skos:Concept ;
+    skos:inScheme ex:SkillsScheme ;
+    skos:prefLabel "REST"@en ;
+    skos:broader ex:APIDesign .
+
+ex:GraphQL a skos:Concept ;
+    skos:inScheme ex:SkillsScheme ;
+    skos:prefLabel "GraphQL"@en ;
+    skos:broader ex:APIDesign .
+
+ex:SQL a skos:Concept ;
+    skos:inScheme ex:SkillsScheme ;
+    skos:prefLabel "SQL"@en ;
+    skos:broader ex:Databases .
+
+ex:MongoDB a skos:Concept ;
+    skos:inScheme ex:SkillsScheme ;
+    skos:prefLabel "MongoDB"@en ;
+    skos:broader ex:Databases .

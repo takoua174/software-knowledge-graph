@@ -1,0 +1,26 @@
+@prefix ex: <http://example.org/software-knowledge-graph/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Takoua a ex:Developer ;
+    ex:name "Takoua" ;
+    ex:email "takoua@example.tn" ;
+    ex:startedIn "2019"^^xsd:gYear ;
+    ex:worksFor ex:INSATLab ;
+    ex:knows ex:Python, ex:FastAPI, ex:SQL ;
+    ex:developed ex:ProjectA .
+
+ex:Amine a ex:Developer ;
+    ex:name "Amine" ;
+    ex:email "amine@example.tn" ;
+    ex:startedIn "2020"^^xsd:gYear ;
+    ex:worksFor ex:NovaTech ;
+    ex:knows ex:JavaScript, ex:React, ex:MongoDB ;
+    ex:developed ex:ProjectB .
+
+ex:Maya a ex:Developer ;
+    ex:name "Maya" ;
+    ex:email "maya@example.tn" ;
+    ex:startedIn "2018"^^xsd:gYear ;
+    ex:worksFor ex:INSATLab ;
+    ex:knows ex:Python, ex:FastAPI, ex:SQL, ex:GraphQL ;
+    ex:developed ex:ProjectA, ex:ProjectC .

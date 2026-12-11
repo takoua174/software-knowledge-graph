@@ -1,0 +1,60 @@
+@prefix ex: <http://example.org/software-knowledge-graph/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:DeveloperShape a sh:NodeShape ;
+    sh:targetClass ex:Developer ;
+    sh:property [
+        sh:path ex:name ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:email ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:pattern "^.+@.+\\.[A-Za-z]+$" ;
+    ] ;
+    sh:property [
+        sh:path ex:developed ;
+        sh:class ex:Project ;
+        sh:minCount 1 ;
+    ] .
+
+ex:ProjectShape a sh:NodeShape ;
+    sh:targetClass ex:Project ;
+    sh:property [
+        sh:path ex:name ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:uses ;
+        sh:class ex:Technology ;
+        sh:minCount 1 ;
+    ] .
+
+ex:FrameworkShape a sh:NodeShape ;
+    sh:targetClass ex:Framework ;
+    sh:property [
+        sh:path ex:name ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:frameworkUses ;
+        sh:class ex:ProgrammingLanguage ;
+        sh:minCount 1 ;
+    ] .
+
+ex:CompanyShape a sh:NodeShape ;
+    sh:targetClass ex:Company ;
+    sh:property [
+        sh:path ex:name ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .

@@ -1,0 +1,14 @@
+@prefix ex: <http://example.org/software-knowledge-graph/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ProjectA a ex:Project ;
+    ex:name "Campus Resource Graph" ;
+    ex:uses ex:FastAPI, ex:Python, ex:SQL .
+
+ex:ProjectB a ex:Project ;
+    ex:name "Tunisia Tourism Planner" ;
+    ex:uses ex:React, ex:JavaScript, ex:MongoDB .
+
+ex:ProjectC a ex:Project ;
+    ex:name "Research Metrics API" ;
+    ex:uses ex:FastAPI, ex:Python, ex:GraphQL .

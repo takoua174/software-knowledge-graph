@@ -1,0 +1,17 @@
+@prefix ex: <http://example.org/software-knowledge-graph/> .
+
+ex:ExampleValidDeveloper a ex:Developer ;
+    ex:name "Leila" ;
+    ex:email "leila@example.tn" ;
+    ex:developed ex:ExampleValidProject .
+
+ex:ExampleValidProject a ex:Project ;
+    ex:name "Knowledge API" ;
+    ex:uses ex:ExampleValidFramework .
+
+ex:ExampleValidFramework a ex:Framework ;
+    ex:name "Django REST Framework" ;
+    ex:frameworkUses ex:ExampleValidLanguage .
+
+ex:ExampleValidLanguage a ex:ProgrammingLanguage ;
+    ex:name "Python" .
